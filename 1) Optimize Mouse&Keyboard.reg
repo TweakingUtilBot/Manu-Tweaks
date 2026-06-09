@@ -1,0 +1,55 @@
+Windows Registry Editor Version 5.00
+
+; ==================================================
+; MOUSE — TRUE 1:1 INPUT (NO ACCELERATION)
+; ==================================================
+
+[HKEY_CURRENT_USER\Control Panel\Mouse]
+; Disable mouse acceleration completely
+"MouseSpeed"="0"
+"MouseThreshold1"="0"
+"MouseThreshold2"="0"
+
+; True 1:1 sensitivity (6/11)
+"MouseSensitivity"="10"
+
+; Reduce hover delay (UI only, no precision impact)
+"MouseHoverTime"="10"
+
+
+; ==================================================
+; KEYBOARD — FASTEST RESPONSE (SAFE)
+; ==================================================
+
+[HKEY_CURRENT_USER\Control Panel\Keyboard]
+; Shortest repeat delay
+"KeyboardDelay"="0"
+
+; Fastest repeat rate
+"KeyboardSpeed"="31"
+
+
+; ==================================================
+; DISABLE ACCESSIBILITY KEYS (GAMING / FAST TYPING)
+; ==================================================
+
+[HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys]
+; Fully disable Sticky Keys
+"Flags"="506"
+
+[HKEY_CURRENT_USER\Control Panel\Accessibility\Keyboard Response]
+; Disable Filter Keys
+"Flags"="0"
+
+
+; ==================================================
+; UI RESPONSIVENESS (COSMETIC, SAFE)
+; ==================================================
+
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+; Instant menu open
+"MenuShowDelay"="0"
+
+; Faster window animations
+"ForegroundLockTimeout"="0"
+

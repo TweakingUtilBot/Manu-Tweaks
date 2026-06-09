@@ -1,0 +1,97 @@
+Windows Registry Editor Version 5.00
+
+; ============================================================
+; COMMON PERFORMANCE TWEAKS (SAFE FOR ALL SYSTEMS)
+; ============================================================
+
+; ---------------- GAME PERFORMANCE ----------------
+; Disable Xbox Game DVR / background capture
+[HKEY_CURRENT_USER\System\GameConfigStore]
+"GameDVR_Enabled"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\default\ApplicationManagement\AllowGameDVR]
+"value"=dword:00000000
+
+
+; ---------------- GAME MODE ----------------
+; Force Windows Game Mode ON
+[HKEY_CURRENT_USER\Software\Microsoft\GameBar]
+"AllowAutoGameMode"=dword:00000001
+"AutoGameModeEnabled"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR]
+"AllowGameMode"=dword:00000001
+
+
+; ---------------- CPU / SCHEDULER ----------------
+; Disable background power throttling
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling]
+"PowerThrottlingOff"=dword:00000001
+
+; Favor foreground applications
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\PriorityControl]
+"Win32PrioritySeparation"=dword:00000026
+
+
+; ---------------- MEMORY MANAGEMENT ----------------
+; Safe memory behavior for gaming
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management]
+"LargeSystemCache"=dword:00000000
+"DisablePagingExecutive"=dword:00000001
+
+
+; ---------------- FILE SYSTEM ----------------
+; Disable NTFS last access timestamp updates
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem]
+"NtfsDisableLastAccessUpdate"=dword:00000001
+
+
+; ---------------- GPU ----------------
+; Enable Hardware Accelerated GPU Scheduling (if supported)
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers]
+"HwSchMode"=dword:00000002
+
+
+; ---------------- NETWORK LATENCY ----------------
+; Reduce TCP latency for online games
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters]
+"TcpNoDelay"=dword:00000001
+"TcpAckFrequency"=dword:00000001
+"TCPDelAckTicks"=dword:00000000
+
+
+; ---------------- INPUT LATENCY ----------------
+; Disable mouse acceleration
+[HKEY_CURRENT_USER\Control Panel\Mouse]
+"MouseSensitivity"="10"
+"MouseSpeed"="0"
+"MouseThreshold1"="0"
+"MouseThreshold2"="0"
+
+
+; ---------------- UI RESPONSIVENESS ----------------
+; Reduce UI delays (cosmetic, no FPS claims)
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"MenuShowDelay"="0"
+
+[HKEY_CURRENT_USER\Control Panel\Desktop\WindowMetrics]
+"MinAnimate"="0"
+
+
+; ---------------- BACKGROUND APPS ----------------
+; Prevent UWP apps from running in background
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy]
+"LetAppsRunInBackground"=dword:00000002
+
+
+; ---------------- FAST STARTUP ----------------
+; Disable hibernation & fast startup for consistency
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Power]
+"HibernateEnabled"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Power]
+"HiberbootEnabled"=dword:00000000
+
+; ============================================================
+; END COMMON
+; ============================================================
